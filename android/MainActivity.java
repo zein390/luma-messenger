@@ -33,12 +33,12 @@ public final class MainActivity extends Activity {
    @Override public void onReceivedError(WebView w,WebResourceRequest r,WebResourceError e){
     if(r.isForMainFrame()&&r.getUrl().toString().startsWith(HOME)&&!isFinishing()&&!isDestroyed()){page.loadUrl(ALT);return;}
     if(r.isForMainFrame()&&!isFinishing()&&!isDestroyed())
-     new AlertDialog.Builder(MainActivity.this).setTitle("Нет связи с Luma").setMessage("Проверьте интернет и повторите попытку.").setPositiveButton("Повторить",(d,k)->page.loadUrl(HOME)).setNegativeButton("Закрыть",(d,k)->finish()).show();
+     new AlertDialog.Builder(MainActivity.this).setTitle("Нет связи с Soveliq").setMessage("Проверьте интернет и повторите попытку.").setPositiveButton("Повторить",(d,k)->page.loadUrl(HOME)).setNegativeButton("Закрыть",(d,k)->finish()).show();
    }
   });
   page.setWebChromeClient(new WebChromeClient(){
    @Override public boolean onJsConfirm(WebView view,String u,String msg,JsResult answer){
-    new AlertDialog.Builder(MainActivity.this).setTitle("Luma").setMessage(msg).setPositiveButton("Да",(d,k)->answer.confirm()).setNegativeButton("Отмена",(d,k)->answer.cancel()).setOnCancelListener(d->answer.cancel()).show();
+    new AlertDialog.Builder(MainActivity.this).setTitle("Soveliq").setMessage(msg).setPositiveButton("Да",(d,k)->answer.confirm()).setNegativeButton("Отмена",(d,k)->answer.cancel()).setOnCancelListener(d->answer.cancel()).show();
     return true;
    }
    @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> callback,FileChooserParams args){

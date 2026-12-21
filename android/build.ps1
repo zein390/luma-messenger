@@ -13,13 +13,13 @@ if(!(Test-Path $keys)){
 }
 $secret=Get-Content "$keys/local.dpapi" |ConvertTo-SecureString
 $env:LUMA_STORE_PASS=([pscredential]::new("sign",$secret)).GetNetworkCredential().Password
-$dir=Join-Path $env:TEMP ('LumaBuild-'+[guid]::NewGuid())
+$dir=Join-Path $env:TEMP ('SoveliqBuild-'+[guid]::NewGuid())
 New-Item -ItemType Directory "$dir/classes" -Force|Out-Null
 $Out=[IO.Path]::GetFullPath($Out)
 Push-Location $dir
 try{
 if(!(Test-Path "$keys/luma.p12")){
- & "$Jdk/bin/keytool.exe" -genkeypair -keystore "$keys/luma.p12" -storetype PKCS12 -storepass:env LUMA_STORE_PASS -keypass:env LUMA_STORE_PASS -alias luma -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Luma Messenger"
+ & "$Jdk/bin/keytool.exe" -genkeypair -keystore "$keys/luma.p12" -storetype PKCS12 -storepass:env LUMA_STORE_PASS -keypass:env LUMA_STORE_PASS -alias luma -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Soveliq Messenger"
  if($LASTEXITCODE){throw 'keytool'}
 }
 & "$tools/aapt2.exe" compile --dir "$PSScriptRoot/res" -o res.zip

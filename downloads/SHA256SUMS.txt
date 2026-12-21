@@ -1,2 +1,2 @@
-c26519b045cb14b01ac55781a888ed536ebed5b0878884b3b8779471d888a436  Luma-Android.apk
-6a19abfea42b13ad0448595ce21bd90d7f6e76e74e954e1aef7112a1c758d1d0  Luma-Windows-x64.zip
+d4e174b02150f70c33f318c365efbdf1e4f1b4d859d3657fb906891bb9de6def  Soveliq-Android.apk
+3caa634d28174b0bfe7d054cfab017f9f40dcac8f5c630dcbac285f43f23e2f7  Soveliq-Windows-x64.zip
